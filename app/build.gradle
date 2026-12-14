@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.mostafa.toolkit'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.mostafa.toolkit'
+        minSdk 23
+        targetSdk 34
+        versionCode 4
+        versionName '1.03'
+    }
+    // على GitHub بيانات المفتاح بتيجي من الـ Secrets، وعمرها ما بتتكتب في الكود
+    def keystore = System.getenv('KEYSTORE_FILE')
+    if (keystore) {
+        signingConfigs {
+            release {
+                storeFile file(keystore)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+        buildTypes {
+            release { signingConfig signingConfigs.release }
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

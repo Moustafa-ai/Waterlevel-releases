@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("theme"))||"dark"}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section id="level" class="page on">
+  <header><h1>ميزان المياه</h1><div class="tools"><span class="chip" id="mode">سطح أفقي</span>
+    <button id="quickTorch" aria-label="الكشاف"><svg viewBox="0 0 24 24"><path d="M7 3h10v4l-2 3v11H9V10L7 7zM7 7h10M12 12v2"/></svg></button></div></header>
+  <div class="hero"><b id="deg" dir="ltr">0.0°</b><small id="status">مستوي</small></div>
+  <div class="stage"><div class="gauge">
+    <div class="vial h" id="vialH"><i></i></div>
+    <div class="vial v" id="vialV"><i></i></div>
+    <div class="dial">
+    <svg id="flat" viewBox="-160 -160 320 320">
+      <circle class="face" r="150"/>
+      <g id="ticks"></g>
+      <circle class="guide" r="100"/><circle class="guide" r="55"/>
+      <path class="guide" d="M-130 0H130M0-130V130"/>
+      <circle class="target" r="24"/>
+      <circle id="bubble" r="20"/>
+    </svg>
+    <svg id="edge" viewBox="-160 -160 320 320" hidden>
+      <circle class="face" r="150"/>
+      <g id="ticks2"></g>
+      <path class="guide" d="M-150 0H-112M112 0H150"/>
+      <g id="horizon"><path class="line" d="M-108 0H108"/><circle class="dot" r="8"/></g>
+    </svg>
+    </div>
+  </div></div>
+  <div class="cards">
+    <div class="card"><span id="lx">يمين / شمال</span><b id="vx" dir="ltr">0.0°</b></div>
+    <div class="card"><span id="ly">قدّام / ورا</span><b id="vy" dir="ltr">0.0°</b></div>
+    <div class="card"><span>الميل</span><b id="slope" dir="ltr">0.0%</b></div>
+  </div>
+  <button class="btn" id="hold">تثبيت القراءة</button>
+</section>
+
+<section id="ruler" class="page">
+  <div id="scale"></div>
+  <div class="ruler-panel">
+    <header><h1>المسطرة</h1></header>
+    <div class="seg" id="unit"><button data-u="cm" class="on">سم</button><button data-u="in">بوصة</button></div>
+    <div class="measure"><b id="len" dir="ltr">0.00</b><small id="len2" dir="ltr"></small></div>
+    <p class="hint">حط حرف الحاجة عند الصفر، واسحب الخط لحد آخرها.</p>
+  </div>
+  <div id="marker"><i></i></div>
+</section>
+
+<section id="calib" class="page">
+  <header><h1>المعايرة</h1></header>
+  <div class="box">
+    <h2>معايرة الميزان</h2>
+    <p id="calText">حط الموبايل على سطح ثابت واضغط ابدأ. تنفع للوضع الأفقي وللوقوف على الحرف.</p>
+    <div class="steps"><i></i><i></i></div>
+    <button class="btn primary" id="calBtn">ابدأ</button>
+    <button class="btn link" id="calReset">مسح المعايرة</button>
+  </div>
+  <div class="box">
+    <h2>معايرة المسطرة</h2>
+    <p>حط كارت بنكي بالطول (الضلع القصير بعرض المربع)، وحرّك المؤشر لحد ما العرضين يتطابقوا.</p>
+    <div id="cardShape">54 mm</div>
+    <input type="range" id="scaleRange" min="0.85" max="1.15" step="0.002" dir="ltr">
+    <button class="btn link" id="scaleReset">القيمة الأصلية</button>
+  </div>
+  <div class="box"><h2>المستشعرات</h2><ul id="sensorList"></ul></div>
+</section>
+
+<section id="settings" class="page">
+  <header><h1>الإعدادات</h1></header>
+  <div class="box">
+    <h2>المظهر</h2>
+    <div class="seg inset" id="theme"><button data-t="dark">داكن</button><button data-t="light">فاتح</button></div>
+  </div>
+  <div class="box">
+    <h2>التحديثات</h2>
+    <p id="upText">دوس على الزرار عشان تشوف لو فيه نسخة أحدث.</p>
+    <p id="upNotes" hidden></p>
+    <button class="btn primary" id="upBtn">البحث عن تحديث</button>
+  </div>
+  <p class="version">الإصدار <span dir="ltr" id="ver"></span></p>
+</section>
+
+<section id="torch" class="page">
+  <header><h1>الكشاف</h1><span class="chip" id="torchState">مطفي</span></header>
+  <div class="stage"><button id="power" aria-label="تشغيل الكشاف">
+    <svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+  </button></div>
+  <div class="seg" id="tmode"><button data-m="steady" class="on">ثابت</button><button data-m="strobe">وميض</button><button data-m="sos">SOS</button></div>
+  <div class="box" id="speedBox" hidden><h2>سرعة الوميض</h2><input type="range" id="speed" min="1" max="12" value="4" dir="ltr"></div>
+  <div class="box" id="powerBox" hidden><h2>قوة الإضاءة</h2><input type="range" id="strength" min="1" dir="ltr"></div>
+</section>
+
+</main>
+
+<nav>
+  <button data-p="level" class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>الميزان</button>
+  <button data-p="ruler"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8v3M11 8v4M15 8v3"/></svg>المسطرة</button>
+  <button data-p="calib"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>المعايرة</button>
+  <button data-p="torch"><svg viewBox="0 0 24 24"><path d="M7 3h10v4l-2 3v11H9V10L7 7zM7 7h10M12 12v2"/></svg>الكشاف</button>
+  <button data-p="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>الإعدادات</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
